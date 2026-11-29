@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://37mpverwrh9drc5xv2z.traesite.cn/sitemap.xml
+Sitemap: https://liziair.cn/sitemap.xml
