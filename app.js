@@ -58,6 +58,7 @@
       pre.onload = () => {
         stageImg.src = img;
         stageImg.style.opacity = "1";
+        stageImg.alt = "歌词形态：" + cap.split(" · ")[0];
         if (stageCap) stageCap.textContent = cap;
       };
       pre.src = img;
