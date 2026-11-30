@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0a0c" />
+  <meta name="color-scheme" content="dark" />
   <meta name="msvalidate.01" content="0A0EEAE53D801A2107F5B9E265D40C98" />
   <meta name="baidu-site-verification" content="codeva-Qd3sKEgdEP" />
   <meta name="baidu-site-verification" content="codeva-9p0TQCtViD" />
@@ -20,7 +21,7 @@
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="LIZI Air 音乐播放器官网分享图" />
+  <meta property="og:image:alt" content="LIZI Air 音乐播放器分享图" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LIZI Air 音乐播放器" />
   <meta name="twitter:description" content="把一句歌词拆成 235 种形态。" />
@@ -31,6 +32,25 @@
   <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" href="img/00-logo.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "LIZI Air",
+    "alternateName": "LIZI Air 歌词演出器",
+    "applicationCategory": "MultimediaApplication",
+    "applicationSubCategory": "Music Player",
+    "operatingSystem": "Windows 10, Windows 11, Android",
+    "softwareVersion": "1.1.5",
+    "inLanguage": "zh-CN",
+    "url": "https://liziair.cn/",
+    "downloadUrl": "https://liziair.cn/#download",
+    "image": "https://liziair.cn/img/og-share.png",
+    "description": "LIZI Air 是一台桌面歌词演出器：登录你自己的音乐平台账号，拉真实歌单与逐字歌词，用 235 种可视化形态、五路音源、DJ 台与七段 EQ 把每句歌词演出来。所有服务只绑 127.0.0.1，不上传歌单与登录凭据。",
+    "featureList": "235 个歌词形态、五路音源、DJ 台、七段 EQ、YRC 逐字歌词、实时 BPM 检测、歌单搬运",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+  }
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -51,7 +71,7 @@
         <span class="brand__mark"><img src="img/00-logo.png" alt="LIZI Air 标志" width="30" height="30" /></span>
         <span class="brand__name">LIZI <i>Air</i></span>
       </a>
-      <nav class="nav__links" aria-label="主导航">
+      <nav class="nav__links" id="navLinks" aria-label="主导航">
         <a href="#stages">形态</a>
         <a href="#windows">界面</a>
         <a href="#features">功能</a>
@@ -62,7 +82,7 @@
         <span class="ver"><span class="mono">v1.1.5</span></span>
         <a class="btn btn--ghost btn--sm" href="#download">下载</a>
       </div>
-      <button class="nav__burger" id="navBurger" aria-label="打开菜单" aria-expanded="false">
+      <button class="nav__burger" id="navBurger" aria-label="打开菜单" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -142,28 +162,28 @@
 
       <div class="stages__wrap">
         <div class="stages__pinned">
-          <figure class="stage-shot lg-surface lg-surface--dark lg-sheen lg-rect" id="stageShot" data-liquid-glass='{"chromatic":[-46,-43,-40],"autoScale":true,"surfaceBlur":9}'>
-            <img id="stageImg" src="img/13-stage-lava.jpg" alt="歌词形态：熔岩" />
+          <figure class="stage-shot lg-surface lg-surface--dark lg-sheen lg-rect" id="stageShot" role="tabpanel" aria-label="歌词形态预览" data-liquid-glass='{"chromatic":[-46,-43,-40],"autoScale":true,"surfaceBlur":9}'>
+            <img id="stageImg" src="img/13-stage-lava.jpg" alt="歌词形态：熔岩" decoding="async" />
             <figcaption id="stageCap">熔岩 · 字形是缓慢流动的高温场</figcaption>
           </figure>
           <div class="stage-thumbs" id="stageThumbs" role="tablist" aria-label="选择形态">
-            <button class="thumb is-on" data-img="img/13-stage-lava.jpg" data-cap="熔岩 · 字形是缓慢流动的高温场" role="tab" aria-selected="true"><img src="img/13-stage-lava.jpg" alt="熔岩形态缩略图" loading="lazy" /><span>熔岩</span></button>
-            <button class="thumb" data-img="img/10-stage-beeswax.jpg" data-cap="蜂蜡 · 字被压进一层会呼吸的蜡" role="tab" aria-selected="false"><img src="img/10-stage-beeswax.jpg" alt="蜂蜡形态缩略图" loading="lazy" /><span>蜂蜡</span></button>
-            <button class="thumb" data-img="img/12-stage-maki-e.jpg" data-cap="莳绘 · 金箔一样的笔触在暗处堆起来" role="tab" aria-selected="false"><img src="img/12-stage-maki-e.jpg" alt="莳绘形态缩略图" loading="lazy" /><span>莳绘</span></button>
-            <button class="thumb" data-img="img/15-stage-contour.jpg" data-cap="等高线 · 词句是一张地形图上的等高线" role="tab" aria-selected="false"><img src="img/15-stage-contour.jpg" alt="等高线形态缩略图" loading="lazy" /><span>等高线</span></button>
-            <button class="thumb" data-img="img/17-stage-celadon.jpg" data-cap="青瓷 · 釉面下的字，随震动开片" role="tab" aria-selected="false"><img src="img/17-stage-celadon.jpg" alt="青瓷形态缩略图" loading="lazy" /><span>青瓷</span></button>
-            <button class="thumb" data-img="img/22-stage-gravel.jpg" data-cap="砾石 · 字是河床里被水磨圆的石粒" role="tab" aria-selected="false"><img src="img/22-stage-gravel.jpg" alt="砾石形态缩略图" loading="lazy" /><span>砾石</span></button>
+            <button class="thumb is-on" id="stageTab0" data-img="img/13-stage-lava.jpg" data-cap="熔岩 · 字形是缓慢流动的高温场" role="tab" aria-selected="true" aria-controls="stageShot" tabindex="0"><img src="img/13-stage-lava.jpg" alt="熔岩形态缩略图" loading="lazy" decoding="async" /><span>熔岩</span></button>
+            <button class="thumb" id="stageTab1" data-img="img/10-stage-beeswax.jpg" data-cap="蜂蜡 · 字被压进一层会呼吸的蜡" role="tab" aria-selected="false" aria-controls="stageShot" tabindex="-1"><img src="img/10-stage-beeswax.jpg" alt="蜂蜡形态缩略图" loading="lazy" decoding="async" /><span>蜂蜡</span></button>
+            <button class="thumb" id="stageTab2" data-img="img/12-stage-maki-e.jpg" data-cap="莳绘 · 金箔一样的笔触在暗处堆起来" role="tab" aria-selected="false" aria-controls="stageShot" tabindex="-1"><img src="img/12-stage-maki-e.jpg" alt="莳绘形态缩略图" loading="lazy" decoding="async" /><span>莳绘</span></button>
+            <button class="thumb" id="stageTab3" data-img="img/15-stage-contour.jpg" data-cap="等高线 · 词句是一张地形图上的等高线" role="tab" aria-selected="false" aria-controls="stageShot" tabindex="-1"><img src="img/15-stage-contour.jpg" alt="等高线形态缩略图" loading="lazy" decoding="async" /><span>等高线</span></button>
+            <button class="thumb" id="stageTab4" data-img="img/17-stage-celadon.jpg" data-cap="青瓷 · 釉面下的字，随震动开片" role="tab" aria-selected="false" aria-controls="stageShot" tabindex="-1"><img src="img/17-stage-celadon.jpg" alt="青瓷形态缩略图" loading="lazy" decoding="async" /><span>青瓷</span></button>
+            <button class="thumb" id="stageTab5" data-img="img/22-stage-gravel.jpg" data-cap="砾石 · 字是河床里被水磨圆的石粒" role="tab" aria-selected="false" aria-controls="stageShot" tabindex="-1"><img src="img/22-stage-gravel.jpg" alt="砾石形态缩略图" loading="lazy" decoding="async" /><span>砾石</span></button>
           </div>
         </div>
 
         <ol class="stages__steps" id="stageSteps">
-          <li class="step is-on" data-i="0"><span class="mono">01</span><div><h3>熔岩</h3><p>字形是缓慢流动的高温场，频谱抬升时液面翻涌。</p></div></li>
-          <li class="step" data-i="1"><span class="mono">02</span><div><h3>蜂蜡</h3><p>字被压进一层会呼吸的蜡，节拍落定时微微下陷。</p></div></li>
-          <li class="step" data-i="2"><span class="mono">03</span><div><h3>莳绘</h3><p>金箔一样的笔触在暗处堆起来，逐字点亮时像描金。</p></div></li>
-          <li class="step" data-i="3"><span class="mono">04</span><div><h3>等高线</h3><p>词句是一张地形图上的等高线，音高决定海拔。</p></div></li>
-          <li class="step" data-i="4"><span class="mono">05</span><div><h3>青瓷</h3><p>釉面下的字，随震动开片，裂痕沿低频蔓延。</p></div></li>
-          <li class="step" data-i="5"><span class="mono">06</span><div><h3>砾石</h3><p>字是河床里被水磨圆的石粒，起音时相互碰撞。</p></div></li>
-          <li class="step step--more" data-i="6"><span class="mono">+229</span><div><h3>还有更多</h3><p>粒子聚字、液态金属、极光、水墨、赛博、Y2K……共 235 种，另有一个「传统播放器」不计入。</p></div></li>
+          <li class="step is-on" data-i="0" role="button" tabindex="0" aria-label="切换到熔岩形态"><span class="mono">01</span><div><h3>熔岩</h3><p>字形是缓慢流动的高温场，频谱抬升时液面翻涌。</p></div></li>
+          <li class="step" data-i="1" role="button" tabindex="0" aria-label="切换到蜂蜡形态"><span class="mono">02</span><div><h3>蜂蜡</h3><p>字被压进一层会呼吸的蜡，节拍落定时微微下陷。</p></div></li>
+          <li class="step" data-i="2" role="button" tabindex="0" aria-label="切换到莳绘形态"><span class="mono">03</span><div><h3>莳绘</h3><p>金箔一样的笔触在暗处堆起来，逐字点亮时像描金。</p></div></li>
+          <li class="step" data-i="3" role="button" tabindex="0" aria-label="切换到等高线形态"><span class="mono">04</span><div><h3>等高线</h3><p>词句是一张地形图上的等高线，音高决定海拔。</p></div></li>
+          <li class="step" data-i="4" role="button" tabindex="0" aria-label="切换到青瓷形态"><span class="mono">05</span><div><h3>青瓷</h3><p>釉面下的字，随震动开片，裂痕沿低频蔓延。</p></div></li>
+          <li class="step" data-i="5" role="button" tabindex="0" aria-label="切换到砾石形态"><span class="mono">06</span><div><h3>砾石</h3><p>字是河床里被水磨圆的石粒，起音时相互碰撞。</p></div></li>
+          <li class="step step--more" data-i="6" tabindex="0" aria-label="查看其余 229 种形态"><span class="mono">+229</span><div><h3>还有更多</h3><p>粒子聚字、液态金属、极光、水墨、赛博、Y2K……共 235 种，另有一个「传统播放器」不计入。</p></div></li>
         </ol>
       </div>
     </section>
@@ -177,7 +197,7 @@
       </div>
       <div class="windows__grid">
         <article class="win reveal lg-surface lg-surface--dark lg-rect" data-liquid-glass='{"refraction":false,"surfaceBlur":16,"saturation":1.5}'>
-          <figure><img src="img/03-now-playing.jpg" alt="播放页：暗场、逐字歌词与形态抽屉" loading="lazy" /></figure>
+          <figure><img src="img/03-now-playing.jpg" alt="播放页：暗场、逐字歌词与形态抽屉" loading="lazy" decoding="async" width="1296" height="900" /></figure>
           <div class="win__body">
             <h3>播放页</h3>
             <p>暗场、逐字歌词、右侧抽屉切形态。默认封面居中 + 三行歌词预览，拉起后封面滑到左边、歌词面板从右侧展开——左移、缩小和展开是同一条过渡，不会脱节。</p>
@@ -185,7 +205,7 @@
           </div>
         </article>
         <article class="win reveal lg-surface lg-surface--dark lg-rect" data-liquid-glass='{"refraction":false,"surfaceBlur":16,"saturation":1.5}'>
-          <figure><img src="img/04-dj-deck.jpg" alt="DJ 台：双 deck、混音台与曲库" loading="lazy" /></figure>
+          <figure><img src="img/04-dj-deck.jpg" alt="DJ 台：双 deck、混音台与曲库" loading="lazy" decoding="async" width="1200" height="900" /></figure>
           <div class="win__body">
             <h3>碟机</h3>
             <p>纯白面板，双 deck、混音台、曲库。波形滚动、转盘能搓；keylock 变速不变调，拍网格与 SYNC，loop 与 beatjump，热键 1–8。</p>
@@ -193,7 +213,7 @@
           </div>
         </article>
         <article class="win reveal lg-surface lg-surface--dark lg-rect" data-liquid-glass='{"refraction":false,"surfaceBlur":16,"saturation":1.5}'>
-          <figure><img src="img/06-my-albums.jpg" alt="我的专辑：侧立 3D 陈列" loading="lazy" /></figure>
+          <figure><img src="img/06-my-albums.jpg" alt="我的专辑：侧立 3D 陈列" loading="lazy" decoding="async" width="1440" height="900" /></figure>
           <div class="win__body">
             <h3>我的专辑</h3>
             <p>侧立 3D 立脊，封面取色做脊背，Enter 特写开合，滑出黑胶。艺人名点进去是头像、统计、热门十首与专辑墙。</p>
@@ -324,18 +344,18 @@
               <span class="dlx__meta"><b>Windows</b><em class="mono">安装包 · exe · 221 MB</em></span>
             </div>
             <div class="dlx__btns">
-              <a class="dlx__btn" href="https://pan.baidu.com/s/1WNiyDvRvN2-N1dtTDSpBCA?pwd=k93q" target="_blank" rel="noopener">百度网盘<span>→</span></a>
-              <a class="dlx__btn" href="https://pan.quark.cn/s/6712029faf6e?pwd=qZRn" target="_blank" rel="noopener">夸克网盘<span>→</span></a>
+              <a class="dlx__btn" href="https://pan.baidu.com/s/1WNiyDvRvN2-N1dtTDSpBCA?pwd=k93q" target="_blank" rel="noopener" aria-label="百度网盘下载 Windows 版（在新标签页打开）">百度网盘<span aria-hidden="true">→</span></a>
+              <a class="dlx__btn" href="https://pan.quark.cn/s/6712029faf6e?pwd=qZRn" target="_blank" rel="noopener" aria-label="夸克网盘下载 Windows 版（在新标签页打开）">夸克网盘<span aria-hidden="true">→</span></a>
             </div>
           </div>
           <div class="dlx lg-surface lg-surface--dark lg-rect" data-liquid-glass='{"refraction":false,"surfaceBlur":14,"saturation":1.5}'>
             <div class="dlx__head">
-              <span class="dlx__ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 9h10v9a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9zM5 9h2v10H6a1 1 0 0 1-1-1V9zm12 0h2v9a1 1 0 0 1-1 1h-1V9zM9 3l1 2h4l1-2M9 6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="dlx__ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4.8 16.2v-5.6a7.2 7.2 0 0 1 14.4 0v5.6a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2z" fill="currentColor"/><path d="M9 4.2l1.4 2.2M15 4.2l-1.4 2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9.3" cy="11.4" r="1.15" fill="#141016"/><circle cx="14.7" cy="11.4" r="1.15" fill="#141016"/></svg></span>
               <span class="dlx__meta"><b>Android</b><em class="mono">通用包 · apk · arm64-v8a + v7a</em></span>
             </div>
             <div class="dlx__btns">
-              <a class="dlx__btn" href="https://pan.baidu.com/s/1TyurP_tSutT6EnU8yhtcdQ?pwd=8c99" target="_blank" rel="noopener">百度网盘<span>→</span></a>
-              <a class="dlx__btn" href="https://pan.quark.cn/s/b8ec5c1f5605?pwd=BvSt" target="_blank" rel="noopener">夸克网盘<span>→</span></a>
+              <a class="dlx__btn" href="https://pan.baidu.com/s/1TyurP_tSutT6EnU8yhtcdQ?pwd=8c99" target="_blank" rel="noopener" aria-label="百度网盘下载 Android 版（在新标签页打开）">百度网盘<span aria-hidden="true">→</span></a>
+              <a class="dlx__btn" href="https://pan.quark.cn/s/b8ec5c1f5605?pwd=BvSt" target="_blank" rel="noopener" aria-label="夸克网盘下载 Android 版（在新标签页打开）">夸克网盘<span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
@@ -367,7 +387,7 @@
     </div>
     <div class="foot__legal lg-surface lg-surface--dark lg-rect" id="disclaimer" data-liquid-glass='{"refraction":false,"surfaceBlur":14,"saturation":1.4}'>
       <p>本项目只展示播放动效、界面设计与工程实现，不提供、不存储任何音乐内容。应用内涉及的音频、歌词、封面及其他素材，版权均归对应权利人所有。仓库与源代码仅供个人学习、技术交流与非营利测试使用，请勿用于商业用途。请尊重数字版权；条件允许时，请通过官方平台支持正版音乐。</p>
-      <p style="margin-top:10px"><a href="disclaimer.html" style="color:var(--accent)">查看完整免责声明 →</a>　·　<a href="privacy.html" style="color:var(--accent)">隐私政策</a></p>
+      <p class="foot__legal-links"><a href="disclaimer.html">查看完整免责声明 →</a>　·　<a href="privacy.html">隐私政策</a></p>
     </div>
     <div class="foot__bottom">
       <span>LIZI Air · 2026</span>
