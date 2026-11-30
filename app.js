@@ -18,15 +18,31 @@
     onScroll();
 
     const burger = $("#navBurger");
+    const closeMenu = () => {
+      nav.classList.remove("is-open");
+      document.body.classList.remove("is-locked");
+      if (burger) {
+        burger.setAttribute("aria-expanded", "false");
+        burger.setAttribute("aria-label", "打开菜单");
+      }
+    };
     if (burger) {
       burger.addEventListener("click", () => {
         const open = nav.classList.toggle("is-open");
+        document.body.classList.toggle("is-locked", open);
         burger.setAttribute("aria-expanded", String(open));
+        burger.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
       });
     }
-    $$("#nav .nav__links a").forEach((a) =>
-      a.addEventListener("click", () => nav.classList.remove("is-open"))
-    );
+    $$("#nav .nav__links a").forEach((a) => a.addEventListener("click", closeMenu));
+    // Esc 关闭 + 点击菜单外部关闭
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) closeMenu();
+    });
+    document.addEventListener("click", (e) => {
+      if (!nav.classList.contains("is-open")) return;
+      if (!e.target.closest("#nav")) closeMenu();
+    });
   }
 
   /* ---------------- 滚动揭示 ---------------- */
@@ -69,6 +85,7 @@
       const on = idx === i;
       x.classList.toggle("is-on", on);
       x.setAttribute("aria-selected", String(on));
+      x.tabIndex = on ? 0 : -1;
     });
     steps.forEach((x, idx) => x.classList.toggle("is-on", idx === i));
   }
@@ -81,6 +98,34 @@
       if (s) s.scrollIntoView({ behavior: "smooth", block: "center" });
     })
   );
+
+  // Tab 方向键（role=tablist 的键盘约定）
+  thumbs.forEach((t, i) => {
+    t.addEventListener("keydown", (e) => {
+      let n = -1;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") n = (i + 1) % thumbs.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") n = (i - 1 + thumbs.length) % thumbs.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = thumbs.length - 1;
+      if (n < 0) return;
+      e.preventDefault();
+      setStage(n);
+      thumbs[n].focus();
+    });
+  });
+
+  // 右侧步骤也可点击 / 回车切换
+  steps.forEach((s, i) => {
+    const go = (e) => {
+      if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+      if (e.type === "keydown") e.preventDefault();
+      setStage(i);
+      const shot = document.getElementById("stageShot");
+      if (shot) shot.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    s.addEventListener("click", go);
+    s.addEventListener("keydown", go);
+  });
 
   // 滚动监听：哪条 step 接近视口中心就激活
   if (steps.length && "IntersectionObserver" in window) {
@@ -106,7 +151,7 @@
     let W = 0, H = 0, dpr = 1;
     let parts = [];
     let shape = null;
-    let raf = 0, last = 0;
+    let raf = 0, last = 0, paused = false, heroVisible = true;
 
     const cache = new Map();
     function sampleText(text, weight = 700) {
@@ -194,6 +239,7 @@
     }
 
     function draw(now, once) {
+      if (!once && paused) { raf = 0; return; }
       if (!once) raf = requestAnimationFrame(draw);
       const dt = last ? Math.min(64, now - last) : 16.67;
       last = now;
@@ -240,17 +286,40 @@
     const hero = $(".hero");
     shape = sampleText("LIZI");
     resize();
-    if (hero) hero.addEventListener("click", () => { scatter(); if (reduced) draw(performance.now(), true); });
+    if (hero) hero.addEventListener("click", (e) => {
+      // 点击 CTA / 链接时不散开，避免干扰真实操作
+      if (e.target.closest("a, button")) return;
+      scatter();
+      if (reduced) draw(performance.now(), true);
+    });
     if ("ResizeObserver" in window) new ResizeObserver(() => resize()).observe(cv);
     window.addEventListener("resize", resize);
     if (!reduced) raf = requestAnimationFrame(draw);
     else draw(performance.now(), true);
 
+    // 离开视口 / 切到后台时暂停粒子动画，省电
+    const setPaused = (v) => {
+      if (v === paused) return;
+      paused = v;
+      if (!paused && !reduced && !raf) {
+        last = 0;
+        raf = requestAnimationFrame(draw);
+      }
+    };
+    const syncPause = () => setPaused(!heroVisible || document.hidden);
+    if (hero && "IntersectionObserver" in window) {
+      new IntersectionObserver(
+        (es) => es.forEach((e) => { heroVisible = e.isIntersecting; syncPause(); }),
+        { threshold: 0 }
+      ).observe(hero);
+    }
+    document.addEventListener("visibilitychange", syncPause);
+
     // 几秒后轻轻切到 235，再切回 LIZI，保持活力（不抢戏）
     let seq = 0;
     const seqText = ["LIZI", "235", "AIR"];
     setInterval(() => {
-      if (reduced || document.hidden) return;
+      if (reduced || paused || document.hidden) return;
       seq = (seq + 1) % seqText.length;
       shape = sampleText(seqText[seq]);
       assign(shape);
@@ -278,36 +347,37 @@
 
   /* ---------------- 导航滚动高亮（scroll-spy） ---------------- */
   const navLinks = $$("#nav .nav__links a");
-  if (navLinks.length && "IntersectionObserver" in window) {
-    const byId = new Map();
-    navLinks.forEach((a) => {
-      const id = (a.getAttribute("href") || "").replace(/^#/, "");
-      if (!id) return;
-      const target = document.getElementById(id);
-      if (target) byId.set(target, a);
-    });
-    const targets = Array.from(byId.keys());
-    if (targets.length) {
-      const spy = new IntersectionObserver(
-        (entries) => {
-          // 在当前可见的 section 中，取最靠近视口上沿的那个
-          let best = null, bestTop = Infinity;
-          entries.forEach((e) => {
-            if (e.isIntersecting && e.boundingClientRect.top < bestTop) {
-              bestTop = e.boundingClientRect.top;
-              best = e.target;
-            }
-          });
-          if (best) {
-            navLinks.forEach((a) => a.classList.remove("is-active"));
-            const link = byId.get(best);
-            if (link) link.classList.add("is-active");
-          }
-        },
-        { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-      );
-      targets.forEach((t) => spy.observe(t));
-    }
+  const spyTargets = navLinks
+    .map((a) => {
+      const id = (a.getAttribute("href") || "").split("#")[1];
+      const el = id ? document.getElementById(id) : null;
+      return el ? { a, el } : null;
+    })
+    .filter(Boolean);
+  if (spyTargets.length) {
+    let spyTicking = false;
+    const updateActive = () => {
+      spyTicking = false;
+      const line = window.scrollY + Math.round(window.innerHeight * 0.32);
+      let current = null;
+      for (const t of spyTargets) {
+        if (t.el.getBoundingClientRect().top + window.scrollY <= line) current = t;
+      }
+      navLinks.forEach((a) => {
+        a.classList.remove("is-active");
+        a.removeAttribute("aria-current");
+      });
+      if (current) {
+        current.a.classList.add("is-active");
+        current.a.setAttribute("aria-current", "true");
+      }
+    };
+    const onSpy = () => {
+      if (!spyTicking) { spyTicking = true; requestAnimationFrame(updateActive); }
+    };
+    window.addEventListener("scroll", onSpy, { passive: true });
+    window.addEventListener("resize", onSpy, { passive: true });
+    updateActive();
   }
 
   /* ---------------- 液态玻璃：布局/字体稳定后重建位移贴图 ---------------- */
