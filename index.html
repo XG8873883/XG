@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0a0c" />
   <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="msvalidate.01" content="0A0EEAE53D801A2107F5B9E265D40C98" />
   <meta name="baidu-site-verification" content="codeva-Qd3sKEgdEP" />
   <meta name="baidu-site-verification" content="codeva-9p0TQCtViD" />
@@ -26,6 +27,7 @@
   <meta name="twitter:title" content="LIZI Air 音乐播放器" />
   <meta name="twitter:description" content="把一句歌词拆成 235 种形态。" />
   <meta name="twitter:image" content="https://liziair.cn/img/og-share.png" />
+  <meta name="twitter:image:alt" content="LIZI Air 音乐播放器分享图" />
   <link rel="stylesheet" href="assets/fonts.css?v=1.1.5b" />
   <link rel="stylesheet" href="styles.css?v=1.1.5b" />
   <link rel="stylesheet" href="assets/liquid-glass.css?v=1.1.5b" />
@@ -35,20 +37,55 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "LIZI Air",
-    "alternateName": "LIZI Air 歌词演出器",
-    "applicationCategory": "MultimediaApplication",
-    "applicationSubCategory": "Music Player",
-    "operatingSystem": "Windows 10, Windows 11, Android",
-    "softwareVersion": "1.1.5",
-    "inLanguage": "zh-CN",
-    "url": "https://liziair.cn/",
-    "downloadUrl": "https://liziair.cn/#download",
-    "image": "https://liziair.cn/img/og-share.png",
-    "description": "LIZI Air 是一台桌面歌词演出器：登录你自己的音乐平台账号，拉真实歌单与逐字歌词，用 235 种可视化形态、五路音源、DJ 台与七段 EQ 把每句歌词演出来。所有服务只绑 127.0.0.1，不上传歌单与登录凭据。",
-    "featureList": "235 个歌词形态、五路音源、DJ 台、七段 EQ、YRC 逐字歌词、实时 BPM 检测、歌单搬运",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://liziair.cn/#organization",
+        "name": "LIZI Air",
+        "url": "https://liziair.cn/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://liziair.cn/img/00-logo.png"
+        },
+        "sameAs": ["https://github.com/woshi32s/liziair"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://liziair.cn/#website",
+        "url": "https://liziair.cn/",
+        "name": "LIZI Air",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://liziair.cn/#organization" }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://liziair.cn/#app",
+        "name": "LIZI Air",
+        "alternateName": "LIZI Air 歌词演出器",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "Music Player",
+        "operatingSystem": "Windows 10, Windows 11, Android",
+        "softwareVersion": "1.1.5",
+        "inLanguage": "zh-CN",
+        "url": "https://liziair.cn/",
+        "downloadUrl": "https://liziair.cn/#download",
+        "installUrl": "https://liziair.cn/#download",
+        "releaseNotes": "https://github.com/woshi32s/liziair/releases",
+        "image": "https://liziair.cn/img/og-share.png",
+        "screenshot": [
+          "https://liziair.cn/img/03-now-playing.jpg",
+          "https://liziair.cn/img/04-dj-deck.jpg",
+          "https://liziair.cn/img/06-my-albums.jpg"
+        ],
+        "description": "LIZI Air 是一台桌面歌词演出器：登录你自己的音乐平台账号，拉真实歌单与逐字歌词，用 235 种可视化形态、五路音源、DJ 台与七段 EQ 把每句歌词演出来。所有服务只绑 127.0.0.1，不上传歌单与登录凭据。",
+        "featureList": "235 个歌词形态、五路音源、DJ 台、七段 EQ、YRC 逐字歌词、实时 BPM 检测、歌单搬运",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "author": { "@id": "https://liziair.cn/#organization" },
+        "publisher": { "@id": "https://liziair.cn/#organization" },
+        "sameAs": ["https://github.com/woshi32s/liziair"]
+      }
+    ]
   }
   </script>
 </head>
